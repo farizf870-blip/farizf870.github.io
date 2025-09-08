@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ferdi punya</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      position: relative;
+    }
+
+    h1 {
+      color: #ce1293;
+      font-size: 2rem;
+      margin-bottom: 20px;
+      z-index: 2;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 10px;
+      background: #ff4081;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-bottom: 20px;
+      z-index: 2;
+    }
+
+    button:hover {
+      background: #e91e63;
+    }
+
+    #pesan {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #ce1293;
+      display: none;
+      animation: fadeIn 1s ease-in-out;
+      z-index: 2;
+      margin-bottom: 20px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Balon Love */
+    .balloon {
+      position: absolute;
+      bottom: -100px;
+      font-size: 2rem;
+      opacity: 0.8;
+      animation: naik 6s linear infinite;
+    }
+
+    @keyframes naik {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+    }
+
+    /* Kue Ulang Tahun (lebih kecil dan sedikit turun) */
+    .cake {
+      display: none;
+      position: relative;
+      width: 150px;  /* ukurannya diperkecil */
+      height: 110px;
+      margin-top: 20px; /* sedikit turun dari teks ucapan */
+      animation: sway 2s ease-in-out infinite alternate;
+      z-index: 1;
+    }
+
+    @keyframes sway {
+      from { transform: translateX(-3px); }
+      to { transform: translateX(3px); }
+    }
+
+    .layer {
+      width: 150px;
+      height: 40px;
+      background: #ffb347;
+      border-radius: 10px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .layer::before {
+      content: "";
+      position: absolute;
+      top: -12px;
+      left: 0;
+      width: 100%;
+      height: 15px;
+      background: #f67280;
+      border-radius: 10px;
+    }
+
+    .topping {
+      position: absolute;
+      top: -8px;
+      left: 5px;
+      right: 5px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 1rem;
+    }
+
+    .candle {
+      position: absolute;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 30px;
+      background: #fff;
+      border-radius: 3px;
+    }
+
+    .flame {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 15px;
+      background: radial-gradient(circle, #ffeb3b, #ff9800);
+      border-radius: 50%;
+      animation: flicker 0.3s infinite alternate;
+    }
+
+    @keyframes flicker {
+      from { transform: translateX(-50%) scale(1); opacity: 1; }
+      to { transform: translateX(-50%) scale(1.2); opacity: 0.8; }
+    }
+  </style>
+</head>
+<body>
+  <h1>DARI FERDI!! 🎉</h1>
+  <button onclick="tampilkanUcapan()">klik tombol berikut!! 🎂</button>
+  <div id="pesan">🎉 Happy Birthday yohana 🎂🎉</div>
+
+  <!-- Kue ulang tahun -->
+  <div class="cake" id="cake">
+    <div class="candle"></div>
+    <div class="flame"></div>
+    <div class="layer">
+      <div class="topping">
+        <span>🍓</span>
+        <span>🍫</span>
+        <span>🍒</span>
+        <span>🍬</span>
+      </div>
+    </div>
+    <div class="layer"></div>
+    <div class="layer"></div>
+  </div>
+
+  <script>
+    function tampilkanUcapan() {
+      document.getElementById("pesan").style.display = "block";
+      document.getElementById("cake").style.display = "block";
+      buatBalon();
+    }
+
+    function buatBalon() {
+      for (let i = 0; i < 250; i++) {
+        let balon = document.createElement("div");
+        balon.classList.add("balloon");
+        balon.innerHTML = "❤️";
+        balon.style.left = Math.random() * window.innerWidth + "px";
+        balon.style.animationDuration = (4 + Math.random() * 3) + "s";
+        document.body.appendChild(balon);
+
+        setTimeout(() => {
+          balon.remove();
+        }, 7000);
+      }
+    }
+  </script>
+</body>
+</html>
